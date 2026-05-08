@@ -1,0 +1,19 @@
+{
+  "name": "agent-experiment-log",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local web app for managing AI coding agent experiment logs",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test 'test/*.test.js'"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "marked": "^15.0.7"
+  }
+}

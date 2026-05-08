@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agent Experiment Log</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Agent Experiment Log</h1>
+      <button id="newBtn" class="primary">+ New log</button>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="filters">
+          <input id="search" type="search" placeholder="Search title / prompt / result..." />
+          <label>
+            Status
+            <select id="statusFilter">
+              <option value="">All</option>
+              <option value="success">success</option>
+              <option value="failed">failed</option>
+              <option value="partial">partial</option>
+              <option value="investigating">investigating</option>
+            </select>
+          </label>
+          <label>
+            Tag
+            <select id="tagFilter">
+              <option value="">All</option>
+            </select>
+          </label>
+        </div>
+        <ul id="logList" class="log-list" aria-label="Log list"></ul>
+      </aside>
+
+      <section id="detail" class="detail">
+        <p class="empty">Select a log on the left, or create a new one.</p>
+      </section>
+    </main>
+
+    <dialog id="editor" class="editor">
+      <form id="editorForm" method="dialog">
+        <h2 id="editorTitle">New log</h2>
+        <label>
+          Title
+          <input name="title" required maxlength="200" />
+        </label>
+        <div class="row">
+          <label>
+            Agent
+            <input name="agent" placeholder="e.g. claude-opus-4-7" />
+          </label>
+          <label>
+            Status
+            <select name="status" required>
+              <option value="success">success</option>
+              <option value="failed">failed</option>
+              <option value="partial">partial</option>
+              <option value="investigating">investigating</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          Tags (comma separated)
+          <input name="tags" placeholder="refactor, bug, ui" />
+        </label>
+        <label>
+          Prompt (Markdown)
+          <textarea name="prompt" rows="6"></textarea>
+        </label>
+        <label>
+          Result (Markdown)
+          <textarea name="result" rows="8"></textarea>
+        </label>
+        <div class="actions">
+          <button type="button" id="cancelBtn">Cancel</button>
+          <button type="submit" class="primary">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/vendor/marked.js"></script>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
